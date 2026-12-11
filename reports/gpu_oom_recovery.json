@@ -1,0 +1,21 @@
+[
+  {
+    "stage": "before",
+    "cuda_available": true,
+    "allocated_bytes": 0,
+    "reserved_bytes": 0
+  },
+  {
+    "stage": "after_oom",
+    "cuda_available": true,
+    "allocated_bytes": 0,
+    "reserved_bytes": 0
+  },
+  {
+    "stage": "after_cleanup",
+    "oom_caught": true,
+    "cuda_available": true,
+    "allocated_bytes": 0,
+    "reserved_bytes": 0
+  }
+]

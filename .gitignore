@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.venv/
+checkpoints/
+outputs/
+reports/*.jsonl
+reports/*_outputs.jsonl
+reports/blind_review_key.json

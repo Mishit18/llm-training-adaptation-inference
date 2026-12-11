@@ -1,0 +1,18 @@
+{
+  "review_count": 100,
+  "decisive_count": 89,
+  "ties": 11,
+  "adapted_wins": 43,
+  "base_wins": 46,
+  "adapted_win_rate_excluding_ties": 0.48314606741573035,
+  "adapted_win_rate_ci_95": [
+    0.38202247191011235,
+    0.5842696629213483
+  ],
+  "preferred_response_rubric_mean": {
+    "factual_support_0_1": 0.59,
+    "relevance_0_1": 0.87,
+    "completeness_0_1": 0.78
+  },
+  "method": "Human annotations from blinded A/B pairs; display order randomized per case. One reviewer unless separately recorded."
+}

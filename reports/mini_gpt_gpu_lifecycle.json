@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "before_load",
+    "cuda_available": true,
+    "allocated_bytes": 0,
+    "reserved_bytes": 0
+  },
+  {
+    "stage": "after_load",
+    "cuda_available": true,
+    "allocated_bytes": 131199488,
+    "reserved_bytes": 541065216
+  },
+  {
+    "stage": "after_generate",
+    "output_chars": 135,
+    "cuda_available": true,
+    "allocated_bytes": 139719168,
+    "reserved_bytes": 541065216
+  },
+  {
+    "stage": "after_cleanup",
+    "cuda_available": true,
+    "allocated_bytes": 8519680,
+    "reserved_bytes": 20971520
+  }
+]

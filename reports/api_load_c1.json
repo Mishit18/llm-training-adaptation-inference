@@ -1,0 +1,25 @@
+{
+  "requests": 4,
+  "concurrency": 1,
+  "p50_latency_s": 0.7052210000038031,
+  "p95_latency_s": 0.7717548000000534,
+  "mean_latency_s": 0.8729274249981245,
+  "rows": [
+    {
+      "latency_s": 1.4150916999933543,
+      "output_chars": 250
+    },
+    {
+      "latency_s": 0.7052210000038031,
+      "output_chars": 262
+    },
+    {
+      "latency_s": 0.7717548000000534,
+      "output_chars": 279
+    },
+    {
+      "latency_s": 0.5996421999952872,
+      "output_chars": 283
+    }
+  ]
+}

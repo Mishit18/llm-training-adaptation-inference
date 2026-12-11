@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dataset": "yahma/alpaca-cleaned",
+  "source_split": "train",
+  "source_rows": 51760,
+  "source_fingerprint": "b5119ab07d625c5d",
+  "license_status": "UNVERIFIED: confirm upstream dataset card before reuse",
+  "split_seed": 42,
+  "validation_rows": 1000,
+  "training_rows": 50760,
+  "validation_fingerprint": "d743bf9ac118a6bf",
+  "training_fingerprint": "31a54ab5bd68a33d",
+  "retrospective_warning": "This captures the dataset currently resolved by its name. It cannot prove the historical training bytes unless its saved source checksum matches the original run."
+}

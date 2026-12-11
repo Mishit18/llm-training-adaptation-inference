@@ -1,0 +1,114 @@
+{
+  "requests": 20,
+  "concurrency": 8,
+  "model": "mini-gpt",
+  "prompt_chars": 16,
+  "max_new_tokens": 32,
+  "p50_latency_s": 1.854636300002312,
+  "p95_latency_s": 2.108541800000239,
+  "p99_latency_s": 2.108541800000239,
+  "mean_latency_s": 1.7333250649999172,
+  "rows": [
+    {
+      "latency_s": 1.7647739999993064,
+      "output_chars": 128,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.8292314000027545,
+      "output_chars": 132,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.8148841999973229,
+      "output_chars": 117,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.907238799998595,
+      "output_chars": 128,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.7768254000002344,
+      "output_chars": 122,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.830793299999641,
+      "output_chars": 132,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.854636300002312,
+      "output_chars": 131,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.859798800000135,
+      "output_chars": 142,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.915152900000976,
+      "output_chars": 133,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.9940041000008932,
+      "output_chars": 116,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.9230760999998893,
+      "output_chars": 130,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 2.108541800000239,
+      "output_chars": 118,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 2.0083341999998083,
+      "output_chars": 135,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 2.059460399999807,
+      "output_chars": 130,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 2.047125099998084,
+      "output_chars": 119,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 2.109114999999292,
+      "output_chars": 137,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.0135532999993302,
+      "output_chars": 123,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 0.9681080000009388,
+      "output_chars": 136,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 1.0041878999982146,
+      "output_chars": 149,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 0.8776603000005707,
+      "output_chars": 135,
+      "backend": "local_model"
+    }
+  ],
+  "note": "Non-stream endpoint measurement: this records end-to-end latency, not streaming TTFT or inter-token latency."
+}

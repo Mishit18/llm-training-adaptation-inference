@@ -1,0 +1,30 @@
+{
+  "model": "mistral-7b",
+  "adapter": "D:\\GITHUB\\ML PROJECTS\\mistral-7b-qlora-lora-finetuning\\outputs\\mistral7b-alpaca-cleaned-qlora-r8",
+  "requests": 3,
+  "prompt_chars": 48,
+  "max_new_tokens": 32,
+  "p50_ttft_s": 0.18761470000026748,
+  "p95_ttft_s": 0.18761470000026748,
+  "mean_ttft_s": 0.493609366666836,
+  "rows": [
+    {
+      "ttft_s": 1.124346600001445,
+      "latency_s": 4.543123800001922,
+      "chunks": 33,
+      "mean_inter_token_s": 0.10662085312515046
+    },
+    {
+      "ttft_s": 0.1688667999987956,
+      "latency_s": 3.491099500002747,
+      "chunks": 33,
+      "mean_inter_token_s": 0.10380297500000779
+    },
+    {
+      "ttft_s": 0.18761470000026748,
+      "latency_s": 3.516522600002645,
+      "chunks": 33,
+      "mean_inter_token_s": 0.10400892812504026
+    }
+  ]
+}

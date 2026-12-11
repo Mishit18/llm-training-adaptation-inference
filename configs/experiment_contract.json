@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "required_run_fields": [
+    "code_commit", "dataset", "seed", "config", "environment", "hardware", "outcomes"
+  ],
+  "required_dataset_fields": ["version", "checksum", "license", "tokenizer_version"],
+  "note": "Populate a per-run manifest before reporting any new metric. Null outcomes mean unmeasured, not zero."
+}

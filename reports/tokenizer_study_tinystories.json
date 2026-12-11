@@ -1,0 +1,28 @@
+{
+  "dataset": "tinystories",
+  "sample_size": 500,
+  "sample_synthetic": false,
+  "tokenizers": [
+    {
+      "name": "mini_gpt_compatible",
+      "vocab_size": 50257,
+      "examples": 500,
+      "tokens": 97817,
+      "tokens_per_word": 1.2653877001888696,
+      "p50_sequence_tokens": 196,
+      "p95_sequence_tokens": 257,
+      "encoding_examples_per_s": 1723.789012381387
+    },
+    {
+      "name": "mistral_compatible",
+      "vocab_size": 32768,
+      "examples": 500,
+      "tokens": 101901,
+      "tokens_per_word": 1.3182194509844507,
+      "p50_sequence_tokens": 205,
+      "p95_sequence_tokens": 269,
+      "encoding_examples_per_s": 2798.854708599494
+    }
+  ],
+  "scope": "Compression/throughput study only. Perplexity and training results remain tokenizer-specific."
+}

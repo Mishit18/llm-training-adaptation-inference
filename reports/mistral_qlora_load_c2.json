@@ -1,0 +1,34 @@
+{
+  "requests": 4,
+  "concurrency": 2,
+  "model": "mistral-7b",
+  "prompt_chars": 16,
+  "max_new_tokens": 32,
+  "p50_latency_s": 6.431378999994195,
+  "p95_latency_s": 6.440947399998549,
+  "p99_latency_s": 6.440947399998549,
+  "mean_latency_s": 6.442938274998596,
+  "rows": [
+    {
+      "latency_s": 6.431378999994195,
+      "output_chars": 129,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 6.502833099999407,
+      "output_chars": 129,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 6.440947399998549,
+      "output_chars": 129,
+      "backend": "local_model"
+    },
+    {
+      "latency_s": 6.396593600002234,
+      "output_chars": 129,
+      "backend": "local_model"
+    }
+  ],
+  "note": "Non-stream endpoint measurement: this records end-to-end latency, not streaming TTFT or inter-token latency."
+}

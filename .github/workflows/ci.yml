@@ -49,4 +49,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          # OCI image repository components must be lowercase. The GitHub
+          # account is capitalised, so use its canonical registry form here.
+          tags: ghcr.io/mishit18/llm-training-adaptation-inference:${{ github.ref_name }}

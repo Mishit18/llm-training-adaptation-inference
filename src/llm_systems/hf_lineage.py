@@ -12,7 +12,7 @@ def main() -> None:
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--validation-size", type=int, required=True)
-    parser.add_argument("--license", default="UNVERIFIED: confirm upstream dataset card before reuse")
+    parser.add_argument("--license", required=True, help="License verified from the upstream dataset card, e.g. 'CC BY-NC 4.0'.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     from datasets import load_dataset

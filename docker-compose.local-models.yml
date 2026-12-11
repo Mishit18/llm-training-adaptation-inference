@@ -1,0 +1,21 @@
+services:
+  api:
+    image: ghcr.io/mishit18/llm-training-adaptation-inference:v0.1.2
+    ports:
+      - "8000:8000"
+    environment:
+      MINI_GPT_ROOT: /models/mini-gpt
+      MINI_GPT_CHECKPOINT: /models/mini-gpt/checkpoints/small_tinystories_continue_low_lr/model_best.pt
+      QLORA_ROOT: /models/mistral-7b-qlora-lora-finetuning
+      QLORA_CONFIG: /models/mistral-7b-qlora-lora-finetuning/configs/t4_mistral_alpaca_qlora.json
+      QLORA_ADAPTER: /models/mistral-7b-qlora-lora-finetuning/outputs/mistral7b-alpaca-cleaned-qlora-r8
+    volumes:
+      - ${MINI_GPT_HOST_PATH:?Set MINI_GPT_HOST_PATH to the local mini-gpt checkout}:/models/mini-gpt:ro
+      - ${QLORA_HOST_PATH:?Set QLORA_HOST_PATH to the local Mistral checkout}:/models/mistral-7b-qlora-lora-finetuning:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -49,7 +49,7 @@ The full controlled order, experiment budget boundary and claim limitations are 
 
 ## Reproducibility boundary
 
-The integration layer is independently versioned and testable. Real model inference requires local sibling source repositories and checkpoints because weights and datasets are not redistributed. See [DEPENDENCIES.md](docs/DEPENDENCIES.md), [DATA_LICENSES.md](reports/DATA_LICENSES.md), and [SAFETY_LIMITATIONS.md](docs/SAFETY_LIMITATIONS.md).
+The integration layer is independently versioned and testable. Real model inference uses explicit read-only mounts for local sibling source repositories and checkpoints because weights and datasets are not redistributed; use [docker-compose.local-models.yml](docker-compose.local-models.yml) for the real-backend container profile. See [DEPENDENCIES.md](docs/DEPENDENCIES.md), [DATA_LICENSES.md](reports/DATA_LICENSES.md), and [SAFETY_LIMITATIONS.md](docs/SAFETY_LIMITATIONS.md).
 
 ## Data lineage before adaptation
 
@@ -63,7 +63,7 @@ python -m llm_systems.data_lineage --dataset path\\to\\training.jsonl --text-fie
 
 - Do not compare perplexities across different tokenizers, corpora, or label handling.
 - Do not claim the QLoRA run improves reasoning from the mixed ARC-Easy diagnostic.
-- Do not report `16.3M` TinyStories tokens until the staged token-accounting definition is reconciled by the evidence command.
+- The best TinyStories checkpoint used `16,296,272` staged training tokens: `15,277,755` before continuation plus `1,018,517` low-LR continuation tokens.
 - Do not call the API production-ready until request limits, backend integration, telemetry, and concurrency tests are complete.
 
 ## Resume framing

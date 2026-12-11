@@ -10,8 +10,9 @@ from fastapi.responses import JSONResponse
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from .serving import EchoBackend, MetricsStore, MiniGPTBackend, MistralQLoRABackend, collect
+from .safety import REFUSAL, assess_prompt
 
-app = FastAPI(title="LLM Training Adaptation and Inference API", version="0.1.0")
+app = FastAPI(title="LLM Training Adaptation and Inference API", version="0.1.2")
 metrics = MetricsStore()
 backends = {"mini-gpt": EchoBackend(), "mistral-7b": EchoBackend()}
 _recent_requests: list[float] = []
@@ -90,6 +91,16 @@ def generate(request: GenerateRequest):
     allowlist = {item.strip() for item in os.getenv("LLM_ADAPTER_ALLOWLIST", "").split(",") if item.strip()}
     if request.adapter and allowlist and request.adapter not in allowlist:
         raise HTTPException(status_code=403, detail="Adapter is not allowlisted")
+    decision = assess_prompt(request.prompt)
+    if decision.blocked:
+        payload = {"model": request.model, "adapter": request.adapter, "output": REFUSAL,
+                   "backend": "safety_gate", "safety_category": decision.category}
+        if request.stream:
+            def blocked_events() -> Iterator[str]:
+                yield f"data: {json.dumps({'delta': REFUSAL, 'safety_category': decision.category})}\n\n"
+                yield "data: [DONE]\n\n"
+            return StreamingResponse(blocked_events(), media_type="text/event-stream")
+        return payload
     if request.stream:
         def events() -> Iterator[str]:
             try:

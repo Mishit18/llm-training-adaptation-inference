@@ -37,6 +37,11 @@ def validate() -> list[str]:
         failures.append("Mini-GPT best evaluation is marked synthetic and cannot support a resume claim.")
     if abs(float(mini.get("perplexity", 0)) - 9.82) > 0.01:
         failures.append("Unexpected Mini-GPT best perplexity; review the report before reporting it.")
+    pre = json.loads((MINI_GPT / "reports" / "training_summary_tinystories_20m.json").read_text())
+    continuation = json.loads((MINI_GPT / "reports" / "training_summary_tinystories_continue_low_lr.json").read_text())
+    staged_tokens = int(pre["tokens_trained"]) + int(continuation["tokens_trained"])
+    if staged_tokens != 16_296_272:
+        failures.append(f"Unexpected staged Mini-GPT token total: {staged_tokens}.")
     return failures
 
 
@@ -47,7 +52,7 @@ def main() -> int:
         print("\n".join(f"- {failure}" for failure in failures))
         return 1
     print("EVIDENCE CHECK PASSED")
-    print("Linked Mini-GPT and QLoRA artifacts are present. Token-count reconciliation remains a required reporting review.")
+    print("Linked Mini-GPT and QLoRA artifacts are present. Staged token total reconciled: 16,296,272.")
     return 0
 
 
